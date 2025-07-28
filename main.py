@@ -6,8 +6,8 @@ email: davidkrbusek@gmail.com
 """
 
 users = ["bob", "ann", "mike", "liz"]
-passwords = ["123", "pass123", "password123"]
-Texts = [
+passwords = ["123", "pass123", "password123", "pass123"]
+texts = [
     """Situated about 10 miles west of Kemmerer,
     Fossil Butte is a ruggedly impressive
     topographic feature that rises sharply
@@ -37,32 +37,37 @@ Texts = [
 
 # Začátek programu
 # Přihlášení a ověření uživatele 
-input_user = isinstance((f"Enter username: "), str) and input(f"Enter username: ").lower()
+input_user = str(input(f"Enter username: ")).lower()
 input_password = input(f"Enter password: ")
 print("-" * 41)
-if input_user in users and input_password in passwords:
-    print(f"Welcome to the app, {input_user.title()}!")
-    print("We have 3 texts to be analyzed.")
+if input_user in users:
+    user_index = users.index(input_user)
+    if input_password == passwords[user_index]:
+        print(f"Welcome to the app, {input_user.title()}!")
+        print("We have 3 texts to be analyzed.")
+    else:
+        print(f"Incorrect password for {input_user.title()}, terminating the program")
+        exit()
 else:
     print(f"Unregistered user, terminating the program for {input_user.title()}")
     exit()
 print("-" * 41)
 
 # Výběr text k analýze + ověření vstupu
-input_text = input(f"Enter a number btw. (1-{len(Texts)}) to select: ")
+input_text = input(f"Enter a number btw. (1-{len(texts)}) to select: ")
 print("-" * 41)
 if not input_text.isdigit():
     print("Invalid input, not a number, terminating the program")
     exit()
-if int(input_text) not in range(len(Texts) + 1):
+if int(input_text) not in range(1, len(texts) + 1):
     print("Invalid input, number not in range, terminating the program")
     exit()
 
 # Analýza textu
-word_list = Texts[int(input_text) - 1].split()
+word_list = texts[int(input_text) - 1].split()
 sample = {}
 for word in word_list:
-    non_dot_word = word.strip(",.")
+    non_dot_word = word.strip(", . - ! ? ; : ( ) [ ] \ | /'")
     if non_dot_word not in sample:
         sample[non_dot_word] = 1    
     else:
@@ -70,7 +75,7 @@ for word in word_list:
 
 # Výpis výsledků analýzy
 print(f"There are {len(word_list)} words in the selected text.") # Počet slov v textu
-print(f"There are {len([word for word in word_list if word.istitle()])} titlecase words in the text.") # Počet slov v textu s velkým počátečním písmenem;
+print(f"There are {len([word for word in word_list if word.istitle()])} titlecase words in the text.") # Počet slov v textu s velkým počátečním písmenem
 print(f"There are {len([word for word in word_list if word.isupper()])} uppercase words in the text.") # počet slov v textu s velkými písmeny
 print(f"There are {len([word for word in word_list if word.islower()])} lowercase words in the text.") # Počet slov v textu s malými písmeny
 print(f"There are {len([word for word in word_list if word.isdigit()])} numeric strings.") # Počet čísel v textu
