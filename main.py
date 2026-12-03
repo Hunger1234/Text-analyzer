@@ -60,7 +60,7 @@ if int(input_text) not in range(1, len(texts) + 1):
 word_list = texts[int(input_text) - 1].split()
 sample = {}
 for word in word_list:
-    non_dot_word = word.strip(", . - ! ? ; : ( ) [ ] \ | /'")
+    non_dot_word = word.strip(", . - ! ? ; : ( ) [ ] \\ | /'")
     if non_dot_word not in sample:
         sample[non_dot_word] = 1    
     else:
