@@ -1,10 +1,3 @@
-"""
-projekt_1.py: první projekt do Engeto Online Python Akademie
-
-author: David Krbušek
-email: davidkrbusek@gmail.com
-"""
-
 users = ["bob", "ann", "mike", "liz"]
 passwords = ["123", "pass123", "password123", "pass123"]
 texts = [
